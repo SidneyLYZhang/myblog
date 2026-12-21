@@ -1,0 +1,6 @@
+# KaTeX macros. This lives in a data file rather than site params because Hugo
+# lowercases site-parameter map keys, and LaTeX macro names are case-sensitive
+# (`\RR` and `\rr` are different commands).
+macros:
+  '\RR': '\mathbb{R}'
+  '\dd': '\mathrm{d}'

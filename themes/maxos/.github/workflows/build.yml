@@ -1,0 +1,66 @@
+name: build
+
+# Catches a broken template and the AI tool before anyone clones it. The
+# exampleSite is self-contained, so the theme's test suite is:
+#   1. a bilingual Hugo build on the oldest supported version and latest;
+#   2. the Node tests for the pre-build AI summary CLI.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version theme.toml claims, and the newest release. If the
+        # floor build breaks, either fix it or raise min_version — do not just
+        # drop this leg.
+        hugo: ["0.169.0", "latest"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ matrix.hugo }}
+          extended: false
+
+      - name: Build exampleSite
+        working-directory: exampleSite
+        run: |
+          hugo --themesDir ../.. \
+               --panicOnWarning \
+               --printI18nWarnings \
+               --printPathWarnings
+
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.30.0
+
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: tools/pnpm-lock.yaml
+
+      - name: Install AI CLI dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Test AI CLI
+        working-directory: tools
+        run: pnpm test

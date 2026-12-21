@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # The theme itself has no Node build step, but its GitHub Actions and the
+  # optional tools/ package are pinned dependencies worth keeping current.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "ci"
+
+  - package-ecosystem: "npm"
+    directory: "/tools"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "ci"

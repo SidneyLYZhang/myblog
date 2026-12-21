@@ -1,9 +1,11 @@
 [build.environment]
 GO_VERSION = "1.24.2"
-HUGO_VERSION = "0.147.9"
+HUGO_VERSION = "0.172.4"
 NODE_VERSION = "22"
 TZ = "Asia/Shanghai"
 
 [build]
 publish = "public"
-command = "git config core.quotepath false && hugo --gc --minify"
+# maxos requires Hugo 0.169.0 or later. Keep the same strict checks used locally
+# so broken image paths, missing translations, or deprecations fail the deploy.
+command = "git config core.quotepath false && hugo --gc --minify --panicOnWarning --printPathWarnings --printI18nWarnings"

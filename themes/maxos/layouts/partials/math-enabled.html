@@ -1,0 +1,17 @@
+{{- /* Whether this page should load KaTeX. Front matter `math` is the explicit
+       switch; without it we look for the four supported delimiters. This is a
+       deliberately conservative check: a false positive only loads ~300 KB of
+       JS, while a false negative would leave raw TeX on the page. */ -}}
+
+{{- $page := . -}}
+{{- $param := $page.Params.math -}}
+{{- if eq $param false -}}{{- return false -}}{{- end -}}
+{{- if eq $param true -}}{{- return true -}}{{- end -}}
+
+{{- $raw := $page.RawContent | default "" -}}
+{{- $delimiters := or
+      (strings.Contains $raw "\\(")
+      (strings.Contains $raw "\\[")
+      (strings.Contains $raw "$$")
+      (gt (len (findRE `\$[^\s$][^$\n]*\$` $raw)) 0) -}}
+{{- return $delimiters -}}

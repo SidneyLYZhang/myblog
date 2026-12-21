@@ -1,0 +1,28 @@
+# Theme-level configuration. Hugo merges this into any site that uses maxos, with
+# the site's own values winning, so keep it to things that are genuinely the
+# theme's business.
+#
+# themes.gohugo.io reads the supported Hugo range from here rather than from
+# min_version in theme.toml, so both have to be kept in step.
+#
+# `extended` is deliberately not set: it was deprecated in Hugo 0.153.0 and
+# setting it would put a deprecation warning in every build.
+[module]
+  [module.hugoVersion]
+    min = "0.169.0"
+
+# Goldmark's passthrough extension keeps TeX intact: without it, underscores,
+# asterisks and backslashes inside a formula become Markdown emphasis or escape
+# sequences before KaTeX ever sees them. KaTeX renders these delimiters on the
+# client, so the Markdown only needs to carry them through untouched.
+#
+# A site that defines its own [markup] table must repeat the passthrough block:
+# Hugo lets the site's table win over the theme's defaults rather than merging
+# every nested markup key. exampleSite/hugo.toml carries the copy.
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]

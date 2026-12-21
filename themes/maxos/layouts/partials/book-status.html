@@ -1,0 +1,10 @@
+{{- /* Localised label for a bookMeta.status value. Canonical values stay in
+       English in front matter so sorting and filtering do not depend on the
+       site language. Unknown values pass through untouched. */ -}}
+{{- $status := . | default "Read" -}}
+{{- $key := lower (trim (string $status) " ") -}}
+{{- if eq $key "reading" -}}{{ i18n "bookStatusReading" }}
+{{- else if eq $key "read" -}}{{ i18n "bookStatusRead" }}
+{{- else if eq $key "want to read" -}}{{ i18n "bookStatusWant" }}
+{{- else if eq $key "abandoned" -}}{{ i18n "bookStatusAbandoned" }}
+{{- else -}}{{ $status }}{{- end -}}

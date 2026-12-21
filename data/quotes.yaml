@@ -1,0 +1,16 @@
+# Lines cycled by the typed masthead on the home page.
+#
+# `pre`    renders in --ink (the body text colour)
+# `accent` renders in --accent (the one accent colour)
+# "\n"     forces a line break; a trailing space keeps the line running on
+#
+# These are placeholders. Override them by creating data/quotes.yaml in your own
+# site root — your file replaces this one wholesale, it does not merge into it.
+lines:
+  - pre: "风止离阳…\n"
+    accent: "江影万色乱铜铃。"
+  - pre: "环中自得，随物而成，何须更问终始\n"
+    accent: "虚室生白，率性而往，当下即是几时"
+  - pre: "现在就是最好的时机，\n"
+    accent: "所以不要再等待了。"
+

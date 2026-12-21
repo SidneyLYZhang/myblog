@@ -1,0 +1,20 @@
+{
+  "name": "maxos-ai-summary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pre-build AI summary generator for maxos content files",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "maxos-ai-summary": "./ai-summary.mjs"
+  },
+  "scripts": {
+    "ai": "node ai-summary.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  }
+}

@@ -1,0 +1,8 @@
+{{- /* Localised label for projectMeta.status. Canonical values stay in
+       English in front matter. Unknown values pass through. */ -}}
+{{- $status := . | default "" -}}
+{{- $key := lower (trim (string $status) " ") -}}
+{{- if eq $key "active" -}}{{ i18n "projectStatusActive" }}
+{{- else if or (eq $key "wip") (eq $key "in progress") -}}{{ i18n "projectStatusWip" }}
+{{- else if eq $key "archived" -}}{{ i18n "projectStatusArchived" }}
+{{- else -}}{{ $status }}{{- end -}}

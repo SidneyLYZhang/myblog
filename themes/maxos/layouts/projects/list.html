@@ -1,0 +1,50 @@
+{{ define "wrapclass" }}wrap--certs{{ end }}
+{{ define "main" }}
+{{- $projects := .Pages -}}
+
+<header class="certs__header">
+  <span class="kicker kicker--accent">{{ i18n "projectsCount" (dict "count" (len $projects)) }}</span>
+  <h1 class="page-title">{{ .Title | default (i18n "projects") }}</h1>
+  {{- with .Content }}<div class="page-header__lead">{{ . }}</div>{{ end }}
+</header>
+
+<main id="main">
+  {{- if $projects }}
+  <div class="projects">
+    {{- range $i, $p := $projects }}
+      {{- $m := $p.Params.projectMeta | default dict -}}
+      {{- $links := $m.links | default slice -}}
+      {{- $first := "" -}}
+      {{- if $links }}{{ with index $links 0 }}{{ $first = .url }}{{ end }}{{ end -}}
+      {{- $hasBody := gt (len (trim ($p.Content | plainify) " \n\r\t")) 0 -}}
+      {{- $href := $p.RelPermalink -}}
+      {{- if and (not $hasBody) $first }}{{ $href = $first }}{{ end -}}
+      {{- $external := or (hasPrefix $href "http") (hasPrefix $href "//") -}}
+      {{- $status := partial "project-status.html" ($m.status | default "") -}}
+      <a class="project-card" href="{{ $href }}"
+         {{- if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <span class="project-card__media">
+          {{- with $m.coverImage }}
+            {{ partial "image.html" (dict "src" . "alt" $p.Title "class" "project-card__cover" "loading" (cond (lt $i 2) "eager" "lazy")) }}
+          {{- else }}
+            <span class="project-card__placeholder" aria-hidden="true">↗</span>
+          {{- end }}
+        </span>
+        <span class="project-card__meta">
+          {{- with $status }}<span class="kicker kicker--accent">{{ . }}</span>{{ else }}<span></span>{{ end }}
+          {{- if not $p.Date.IsZero }}<span>{{ $p.Date.Format ($.Site.Params.dateFormatShort | default "Jan 2, 2006") }}</span>{{ end }}
+        </span>
+        <span class="project-card__title">{{ $p.Title }}</span>
+        {{- with ($p.Description | default $p.RawSummary) }}
+          <span class="project-card__desc">{{ . }}</span>
+        {{- end }}
+        <span class="project-card__foot">
+          {{- with $m.stack }}<span class="project-card__stack">{{ delimit . " · " }}</span>{{ else }}<span></span>{{ end }}
+          <span class="project-card__arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    {{- end }}
+  </div>
+  {{- end }}
+</main>
+{{ end }}

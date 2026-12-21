@@ -1,0 +1,89 @@
+# 驱动 layouts/_default/resume.html。顶层每个键都是可选的——省略后对应
+# 区块会消失，而不是渲染成空白。这里的数据是占位示例。
+#
+# `pdf` 会通过 relURL 解析，所以 "resume.pdf" 表示 static/resume.pdf。
+# 示例站没有附带 PDF，因此这里保持注释；取消注释后下载按钮会出现。
+
+name: "示例作者"
+role: "平台工程师"
+summary: >-
+  八年构建和运维其他工程师依赖的基础设施。最喜欢待在平台与使用者之间的边界上，
+  也总是那个会问“这一步为什么存在”的人。
+location: "地球某处"
+# pdf: "resume.pdf"
+
+contact:
+  - label: "邮箱"
+    value: "hello@example.com"
+    url: "mailto:hello@example.com"
+  - label: "GitHub"
+    value: "SidneyLYZhang/maxos"
+    url: "https://github.com/SidneyLYZhang/maxos"
+  - label: "网站"
+    value: "example.com"
+    url: "https://example.com"
+
+# 顶部横排数字。三到四个最合适；再多就没有重点了。
+highlights:
+  - figure: "8 年"
+    label: "构建平台"
+  - figure: "40+"
+    label: "迁移服务"
+  - figure: "99.98%"
+    label: "可用性"
+
+achievements:
+  - title: "部署时间减半"
+    body: >-
+      用声明式流水线替换了定制的发布脚本，把部署耗时中位数从 22 分钟降到 9 分钟，
+      也让唯一理解那套脚本的人不再成为关键路径。
+  - title: "支出减少三分之一"
+    body: >-
+      找出并关掉了没人负责的资源。大部分节省来自为两年前就消失的峰值预留的空闲容量。
+
+experience:
+  - role: "高级平台工程师"
+    company: "示例公司"
+    from: "2022"
+    to: "至今"
+    current: true
+    bullets:
+      - "负责六个产品团队使用的部署平台。"
+      - "引入渐进式发布，回滚时间从数小时缩短到一分钟。"
+      - "指导两名工程师——这是这份工作里会持续积累的部分。"
+    stack: "Kubernetes · Terraform · Go · GitHub Actions"
+  - role: "基础设施工程师"
+    company: "第二示例公司"
+    from: "2019"
+    to: "2022"
+    bullets:
+      - "在零计划停机的情况下迁移了单体应用的数据层。"
+      - "搭建了值班轮换至今仍在使用的可观测性栈。"
+    stack: "AWS · Python · Prometheus · Grafana"
+  - role: "系统管理员"
+    company: "第三示例公司"
+    from: "2017"
+    to: "2019"
+    bullets:
+      - "维护构建集群，并明白了为什么无聊的基础设施会赢。"
+    stack: "Linux · Ansible · Bash"
+
+skills:
+  - group: "平台"
+    items: "Kubernetes、AWS、Azure，以及确实更便宜时的裸金属"
+  - group: "语言"
+    items: "Go、Python、Bash，以及足够写危险 SQL 的程度"
+  - group: "运维"
+    items: "Terraform、Prometheus、Grafana、OpenTelemetry"
+  - group: "实践"
+    items: "故障复盘、容量规划、把东西写下来"
+
+education:
+  - school: "示例大学"
+    award: "计算机科学学士"
+    years: "2013 — 2017"
+
+languages:
+  - "英语"
+  - "葡萄牙语"
+  - "一点德语"

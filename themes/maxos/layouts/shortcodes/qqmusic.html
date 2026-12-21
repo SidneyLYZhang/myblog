@@ -1,0 +1,28 @@
+{{- /* {{< qqmusic id="127570280" title="..." >}}
+       QQ Music's official out-chain player is a single-song bar. Playlists can
+       use the generic `iframe` shortcode when you have a working embed URL. */ -}}
+
+{{- $raw := .Get "id" | default (.Get "songid") | default (.Get 0) -}}
+{{- if not $raw -}}{{ errorf "maxos: qqmusic shortcode needs a numeric song id" }}{{ end -}}
+{{- $value := trim (string $raw) " " -}}
+{{- if hasPrefix $value "http" -}}
+  {{- $match := "" -}}
+  {{- with findRE `songid=[0-9]+` $value 1 }}{{ $match = index . 0 }}{{ end -}}
+  {{- if $match }}{{ $value = replaceRE `^songid=` "" $match }}{{ end -}}
+{{- end -}}
+{{- if not (findRE `^[0-9]+$` $value) -}}
+  {{- errorf "maxos: qqmusic shortcode could not find a numeric song id in %q" $raw -}}
+{{- end -}}
+
+{{- $url := printf "https://i.y.qq.com/n2/m/outchain/player/index.html?songid=%s&songtype=0" $value -}}
+{{- $direct := .Site.Params.mediaDirect | default false -}}
+{{- with .Get "direct" }}{{ $direct = eq (lower (string .)) "true" }}{{ end -}}
+
+{{ partial "embed.html" (dict
+  "url" $url
+  "title" (.Get "title" | default "")
+  "kind" "music"
+  "height" (.Get "height" | default "86px")
+  "poster" (.Get "poster" | default "")
+  "direct" $direct
+) }}

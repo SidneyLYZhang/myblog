@@ -1,0 +1,81 @@
+# Structured résumé data for layouts/_default/resume.html.
+# English translation, kept in sync with data/zh/resume.yaml.
+
+name: "Sidney Zhang / Liangyi Zhang"
+role: "Data Scientist"
+summary: "I love mathematics and enjoy studying things that seem intangible: studying what I love and watching the changes of time and space; learning to be in harmony with myself, then with others, and with heaven."
+
+contact:
+  - label: "Email"
+    value: "zly@lyzhang.me"
+    url: "mailto:zly@lyzhang.me"
+  - label: "GitHub"
+    value: "SidneyLYZhang"
+    url: "https://github.com/SidneyLYZhang"
+  - label: "LinkedIn"
+    value: "liangyizhang"
+    url: "https://www.linkedin.com/in/liangyizhang"
+  - label: "Website"
+    value: "lyzhang.me"
+    url: "https://lyzhang.me/"
+
+highlights:
+  - figure: "12+ yrs"
+    label: "in data science"
+  - figure: "3"
+    label: "professional chapters"
+  - figure: "3"
+    label: "patents"
+
+achievements:
+  - title: "Three patents"
+    body: "Three patents came out of my work: one on competition between basic algorithms; one on programme prediction that remained efficient at real-world user scale; and one on a programme recommendation algorithm that enabled more diverse recommendations."
+  - title: "Knowledge graph in production"
+    body: "Led the initial creation and application of the knowledge graph, providing foundational capabilities for intelligent features such as search and recommendations."
+  - title: "A risk-sharing model"
+    body: "While at the investment company, I built a risk-sharing model that continued to underpin the business until the day I left."
+
+experience:
+  - role: "Data Scientist"
+    company: "NewTV"
+    from: "2018-06"
+    to: "Present"
+    current: true
+    bullets:
+      - "Analysed user behaviour, built user profiles, and designed recommendation systems to provide foundational capabilities for intelligent products."
+      - "Led the initial creation and application of the company's knowledge graph."
+      - "Produced regular user-behaviour reports and conducted industry analyses."
+      - "Produced three patents during this role."
+      - "Managed the company's user-profiling system end to end, covering both project management and technical leadership."
+    stack: "Python · Knowledge graphs · Recommender systems · User-profiling system"
+  - role: "Data Analyst"
+    company: "Guangzheng Haitong Asset Management Co., Ltd."
+    from: "2016-10"
+    to: "2018-06"
+    bullets:
+      - "Forecast changes in the value and condition of real assets and assessed the associated risks."
+      - "Built models mainly through state superposition and machine learning for forecasting and valuation."
+    stack: "Python · Machine learning · Risk assessment"
+  - role: "Senior Data Analyst"
+    company: "Jiaye Investment Management Co., Ltd."
+    from: "2013-11"
+    to: "2016-10"
+    bullets:
+      - "Owned risk control and the analysis and forecasting of investment returns."
+      - "Built a risk-sharing model that supported the underlying business over the long term."
+    stack: "Data analysis · Forecasting · Risk modelling"
+
+skills:
+  - group: "Data science"
+    items: "Python, pandas, Dask, Vaex, PyTorch, TensorFlow, scikit-learn, Jupyter"
+  - group: "Programming"
+    items: "Python, Rust, Haskell, Bash, Zsh, PowerShell"
+  - group: "Knowledge graphs"
+    items: "Neo4j, Cypher, GraphQL"
+  - group: "Systems"
+    items: "Arch Linux, Linux, Git, Netlify"
+
+languages:
+  - "Chinese"
+  - "English"
+  - "German"

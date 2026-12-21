@@ -1,0 +1,8 @@
+{{- /* Localised label for certMeta.status. Active and Expired are the two
+       known values from the original theme; anything else passes through so a
+       site can keep using its own vocabulary. */ -}}
+{{- $status := . | default "Active" -}}
+{{- $key := lower (trim (string $status) " ") -}}
+{{- if eq $key "active" -}}{{ i18n "certStatusActive" }}
+{{- else if eq $key "expired" -}}{{ i18n "certStatusExpired" }}
+{{- else -}}{{ $status }}{{- end -}}

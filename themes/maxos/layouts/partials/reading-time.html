@@ -1,0 +1,40 @@
+{{- /* Estimated reading time in minutes.
+
+       Hugo's built-in .ReadingTime counts whitespace-delimited words, so a
+       Chinese post with 3,000 characters is treated as one "word". This partial
+       counts CJK characters and Latin words separately, using configurable
+       rates, and ignores fenced/inline code. A front matter `readingMinutes`
+       value wins over the estimate.
+
+       Returns an integer. Named partials can return a value from any call site:
+       `partial "reading-time.html" .` */ -}}
+
+{{- $page := . -}}
+
+{{- with $page.Params.readingMinutes -}}
+  {{- $manual := int . -}}
+  {{- if gt $manual 0 -}}{{- return $manual -}}{{- end -}}
+{{- end -}}
+
+{{- $html := $page.Content -}}
+{{- $text := $html
+      | replaceRE `(?s)<pre\b[^>]*>.*?</pre>` ""
+      | replaceRE `(?s)<code\b[^>]*>.*?</code>` ""
+      | plainify -}}
+
+{{- $han := len (findRE `\p{Han}` $text) -}}
+{{- $kana := len (findRE `[\p{Hiragana}\p{Katakana}]` $text) -}}
+{{- $hangul := len (findRE `\p{Hangul}` $text) -}}
+{{- $cjk := add $han (add $kana $hangul) -}}
+
+{{- $latin := replaceRE `[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]` " " $text -}}
+{{- $words := len (findRE `[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*` $latin) -}}
+
+{{- if and (eq $cjk 0) (eq $words 0) -}}{{- return 0 -}}{{- end -}}
+
+{{- $cjkRate := $page.Site.Params.readingCjkPerMinute | default 300 -}}
+{{- $wordRate := $page.Site.Params.readingWordsPerMinute | default 220 -}}
+{{- $minutes := add (div (float $cjk) (float $cjkRate)) (div (float $words) (float $wordRate)) -}}
+{{- $rounded := int (math.Ceil $minutes) -}}
+{{- if lt $rounded 1 -}}{{- $rounded = 1 -}}{{- end -}}
+{{- return $rounded -}}

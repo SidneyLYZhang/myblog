@@ -1,0 +1,43 @@
+{{- /* Click-to-load media shell shared by the embed shortcodes.
+
+       Params: url (required), title, kind ("video" | "music" | "custom"),
+       ratio, height, poster, label, direct, allow. */ -}}
+
+{{- $url := .url -}}
+{{- $providedTitle := .title | default "" -}}
+{{- $title := $providedTitle | default (i18n "mediaEmbedded") -}}
+{{- $kind := .kind | default "video" -}}
+{{- $label := .label | default (cond (eq $kind "music") (i18n "mediaPlayMusic") (i18n "mediaPlay")) -}}
+{{- $note := i18n "mediaExternalNote" -}}
+{{- $direct := .direct | default false -}}
+{{- $ratio := .ratio | default "" -}}
+{{- $height := .height | default "" -}}
+{{- $allow := .allow | default "" -}}
+{{- $poster := .poster | default "" -}}
+
+<div class="embed embed--{{ $kind }}" data-maxos-embed
+     data-embed-src="{{ $url }}" data-embed-title="{{ $title }}"
+     {{- with $allow }} data-embed-allow="{{ . }}"{{ end }}>
+  <div class="embed__inner"
+       {{- with $ratio }} style="aspect-ratio: {{ . | safeCSS }}"{{ end }}
+       {{- with $height }} style="height: {{ . | safeCSS }}"{{ end }}>
+    {{- if $direct }}
+      <iframe src="{{ $url }}" title="{{ $title }}" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+              {{- with $allow }} allow="{{ . }}"{{ end }}></iframe>
+    {{- else }}
+      {{- with $poster }}
+        {{ partial "image.html" (dict "src" . "alt" "" "class" "embed__poster" "loading" "lazy") }}
+      {{- end }}
+      {{- with $providedTitle }}
+        <span class="embed__title">{{ . }}</span>
+      {{- end }}
+      <button class="embed__button" type="button" data-maxos-embed-open
+              aria-label="{{ $label }}{{ with $title }}: {{ . }}{{ end }}">
+        <span class="embed__icon" aria-hidden="true">{{ if eq $kind "music" }}♪{{ else }}▶{{ end }}</span>
+        <span>{{ $label }}</span>
+      </button>
+      <span class="embed__note">{{ $note }}</span>
+    {{- end }}
+  </div>
+</div>

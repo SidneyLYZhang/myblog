@@ -1,0 +1,25 @@
+{{- /* Home style: grid. The default — three columns of preview cards.
+
+       Context: dict with `recent` (the posts to show), `archive` (URL or "")
+       and `visible` (how many stay on screen; anything past that is marked for
+       the "Show more" button).
+
+       Markup is unchanged from when it lived inline in index.html — only the
+       indentation shifted — so existing sites render exactly as before. */ -}}
+
+{{- $visible := .visible | default (len .recent) -}}
+
+<div class="cards">
+  {{- range $i, $p := .recent }}
+    {{- $rt := partial "reading-time.html" $p }}
+    <a class="card" href="{{ $p.RelPermalink }}"{{ if ge $i $visible }} data-maxos-extra{{ end }}>
+      <span class="card__meta">
+        <span class="card__num">{{ printf "%02d" (add $i 1) }}</span>
+        <span>{{ $p.Date.Format ($.page.Site.Params.dateFormatShort | default "Jan 2, 2006") }}{{ if $rt }}<span class="maxos-mobile-mins"> · {{ i18n "minutes" (dict "count" $rt) }}</span>{{ end }}</span>
+      </span>
+      <span class="card__title">{{ $p.Title }}</span>
+      {{- with partial "excerpt.html" $p }}<span class="card__excerpt">{{ . }}</span>{{ end }}
+      {{- if $rt }}<span class="card__read">{{ i18n "minutesRead" (dict "count" $rt) }}</span>{{ end }}
+    </a>
+  {{- end }}
+</div>

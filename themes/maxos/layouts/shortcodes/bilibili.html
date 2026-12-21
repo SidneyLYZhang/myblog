@@ -1,0 +1,51 @@
+{{- /* {{< bilibili id="BV1xx411c7mu" page="1" title="..." >}}
+       {{< bilibili "https://www.bilibili.com/video/BV1xx411c7mu" >}}
+       `aid` is accepted as an alternative to a BV id. */ -}}
+
+{{- $raw := .Get "id" | default (.Get "bvid") | default (.Get "aid") | default (.Get 0) -}}
+{{- if not $raw -}}{{ errorf "maxos: bilibili shortcode needs a BV/av id or URL" }}{{ end -}}
+{{- $value := trim (string $raw) " " -}}
+{{- $bvid := "" -}}
+{{- $aid := "" -}}
+{{- if or (hasPrefix $value "http://") (hasPrefix $value "https://") -}}
+  {{- with findRE `BV[0-9A-Za-z]+` $value 1 }}{{ $bvid = index . 0 }}{{ end -}}
+  {{- if not $bvid -}}
+    {{- with findRE `av[0-9]+` $value 1 -}}
+      {{- $aid = replaceRE `^av` "" (index . 0) -}}
+    {{- else -}}
+      {{- with findRE `aid=[0-9]+` $value 1 }}{{ $aid = replaceRE `^aid=` "" (index . 0) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if hasPrefix (lower $value) "bv" -}}
+  {{- $bvid = $value -}}
+{{- else if hasPrefix (lower $value) "av" -}}
+  {{- $aid = replaceRE `^av` "" (lower $value) -}}
+{{- else if findRE `^[0-9]+$` $value -}}
+  {{- $aid = $value -}}
+{{- end -}}
+{{- if not (or $bvid $aid) -}}
+  {{- errorf "maxos: bilibili shortcode could not find a BV/av id in %q" $raw -}}
+{{- end -}}
+{{- if $bvid }}{{ if not (findRE `^BV[0-9A-Za-z]+$` $bvid) }}{{ errorf "maxos: invalid bilibili BV id %q" $bvid }}{{ end }}{{ end -}}
+{{- if $aid }}{{ if not (findRE `^[0-9]+$` $aid) }}{{ errorf "maxos: invalid bilibili av id %q" $aid }}{{ end }}{{ end -}}
+
+{{- $page := .Get "page" | default "1" -}}
+{{- $danmaku := .Get "danmaku" | default "0" -}}
+{{- $url := "https://player.bilibili.com/player.html?" -}}
+{{- if $bvid -}}
+  {{- $url = printf "%sbvid=%s&page=%d&autoplay=0&high_quality=1&danmaku=%d" $url $bvid (int $page) (int $danmaku) -}}
+{{- else -}}
+  {{- $url = printf "%said=%s&page=%d&autoplay=0&high_quality=1&danmaku=%d" $url $aid (int $page) (int $danmaku) -}}
+{{- end -}}
+{{- $direct := .Site.Params.mediaDirect | default false -}}
+{{- with .Get "direct" }}{{ $direct = eq (lower (string .)) "true" }}{{ end -}}
+
+{{ partial "embed.html" (dict
+  "url" $url
+  "title" (.Get "title" | default "")
+  "kind" "video"
+  "ratio" (.Get "ratio" | default "16 / 9")
+  "poster" (.Get "poster" | default "")
+  "direct" $direct
+  "allow" "autoplay; fullscreen; picture-in-picture"
+) }}

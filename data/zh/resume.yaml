@@ -1,0 +1,81 @@
+# 结构化简历数据，供 layouts/_default/resume.html 渲染。
+# 内容依据 https://resume.lyzhang.me/ 的中文简历整理。
+
+name: "Sidney Zhang / 张良益"
+role: "Data Scientist"
+summary: "喜欢数学，也喜欢研究那些看起来虚无缥缈的东西。研究自己喜欢的东西、看时间、空间的变幻；学习与己相和，再与人相和、与天相和。"
+
+contact:
+  - label: "Email"
+    value: "zly@lyzhang.me"
+    url: "mailto:zly@lyzhang.me"
+  - label: "GitHub"
+    value: "SidneyLYZhang"
+    url: "https://github.com/SidneyLYZhang"
+  - label: "LinkedIn"
+    value: "liangyizhang"
+    url: "https://www.linkedin.com/in/liangyizhang"
+  - label: "网站"
+    value: "lyzhang.me"
+    url: "https://lyzhang.me/"
+
+highlights:
+  - figure: "12+ 年"
+    label: "数据科学经验"
+  - figure: "3 段"
+    label: "职业经历"
+  - figure: "3 项"
+    label: "专利"
+
+achievements:
+  - title: "三项专利"
+    body: "在工作中先后产出三项专利：一项关注基础算法的竞争，一项用于节目预测，并在真实用户规模下兼顾了使用效率，一项节目推荐算法，实现多元推荐能力。"
+  - title: "知识图谱落地"
+    body: "负责初期知识图谱创建与应用，为搜索、推荐等智能化场景提供基础能力。"
+  - title: "风险分摊模型"
+    body: "在投资公司任职期间，构建了一个风险分摊模型，直到离职时它仍在支撑业务的底层运转。"
+
+experience:
+  - role: "Data Scientist"
+    company: "NewTV"
+    from: "2018-06"
+    to: "至今"
+    current: true
+    bullets:
+      - "分析用户行为，构建用户画像，设计推荐系统，为智能化系统提供基础能力。"
+      - "负责公司知识图谱在初期的创建与应用。"
+      - "定期提供用户行为分析报告，也会做同行业分析。"
+      - "工作期间产出三项专利。"
+      - "全程负责公司用户画像系统的项目管理和技术管理。"
+    stack: "Python · 知识图谱 · 推荐系统 · 用户画像系统"
+  - role: "Data Analyst"
+    company: "广正海通资产管理有限公司"
+    from: "2016-10"
+    to: "2018-06"
+    bullets:
+      - "针对实物资产的价值变化与状态变化，进行预测和风险评估。"
+      - "主要通过状态叠加与机器学习构建模型，用于预测和价值评估。"
+    stack: "Python · 机器学习 · 风险评估"
+  - role: "Senior Data Analyst"
+    company: "嘉业投资管理有限公司"
+    from: "2013-11"
+    to: "2016-10"
+    bullets:
+      - "负责风险把控，以及投资收益分析与预测。"
+      - "构建风险分摊模型，长期支撑业务的底层运转。"
+    stack: "数据分析 · 预测 · 风险建模"
+
+skills:
+  - group: "数据科学"
+    items: "Python、pandas、Dask、Vaex、PyTorch、TensorFlow、scikit-learn、Jupyter"
+  - group: "编程"
+    items: "Python、Rust、Haskell、Bash、Zsh、PowerShell"
+  - group: "知识图谱"
+    items: "Neo4j、Cypher、GraphQL"
+  - group: "系统"
+    items: "Arch Linux、Linux、Git、Netlify"
+
+languages:
+  - "中文"
+  - "English"
+  - "Deutsch"

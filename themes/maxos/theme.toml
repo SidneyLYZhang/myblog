@@ -1,0 +1,15 @@
+name = "maxos"
+license = "MIT"
+licenselink = "https://github.com/SidneyLYZhang/maxos/blob/main/LICENSE"
+description = "Minimalist, dark-first, self-hosted Hugo theme for personal sites: bilingual Chinese and English, LaTeX, AI summaries, click-to-load media, projects, reading shares and a photo gallery."
+homepage = "https://github.com/SidneyLYZhang/maxos"
+demosite = "https://sidneylzhang.github.io/maxos/"
+tags = ["blog", "minimal", "dark", "personal", "fast", "responsive", "accessibility", "multilingual", "chinese"]
+features = ["dark mode", "client-side search", "table of contents", "code copy", "certifications", "reading shares", "resume", "multilingual", "comments", "LaTeX", "AI summaries", "media embeds", "projects", "photo gallery"]
+min_version = "0.169.0"
+
+[author]
+  name = "SidneyLYZhang"
+  homepage = "https://github.com/SidneyLYZhang"
+
+# Upstream: nuno by that-daniel (https://github.com/that-daniel/nuno).

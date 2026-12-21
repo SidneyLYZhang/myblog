@@ -1,0 +1,18 @@
+{{- /* One ledger row. Its own partial so grouped and ungrouped ledgers cannot
+       drift apart.
+
+       Params: page (required), extra (true marks it for the "Show more"
+       button) */ -}}
+<li class="ledger__item"{{ if .extra }} data-maxos-extra{{ end }}>
+  {{- with .page }}
+  {{- $rt := partial "reading-time.html" . }}
+  <a class="ledger__row" href="{{ .RelPermalink }}">
+    <span class="ledger__title">{{ .Title }}</span>
+    <span class="ledger__meta">
+      <span class="ledger__date">{{ .Date.Format ($.page.Site.Params.dateFormatShort | default "Jan 2, 2006") }}</span>
+      {{- if $rt }}<span class="ledger__mins"> · {{ i18n "minutes" (dict "count" $rt) }}</span>{{ end }}
+    </span>
+    <span class="ledger__arrow" aria-hidden="true">→</span>
+  </a>
+  {{- end }}
+</li>

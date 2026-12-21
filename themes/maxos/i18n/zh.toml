@@ -1,0 +1,455 @@
+# maxos — Simplified Chinese UI strings.
+#
+# Keep the key set identical to i18n/en.toml. Values may be translated freely,
+# but placeholders such as {{ .count }}, {{ .name }}, {n} and {current} are
+# consumed by templates or JavaScript and must survive translation.
+
+# --- Chrome: nav, footer, skip link -----------------------------------------
+
+[skipToContent]
+other = "跳到正文"
+
+[searchPosts]
+other = "搜索文章"
+
+[search]
+other = "搜索"
+
+[switchColourTheme]
+other = "切换配色主题"
+
+[switchToLight]
+other = "切换到浅色模式"
+
+[switchToDark]
+other = "切换到深色模式"
+
+[switchToGreen]
+other = "切换到绿色主题"
+
+[switchToBrown]
+other = "切换到棕色主题"
+
+[opensInNewTab]
+other = "（在新标签页打开）"
+
+# --- Search overlay ---------------------------------------------------------
+
+[searchPlaceholder]
+other = "搜索"
+
+[searchEsc]
+other = "Esc"
+
+[searchCancel]
+other = "取消"
+
+[searchHintMove]
+other = "↑↓ 移动"
+
+[searchHintOpen]
+other = "↵ 打开"
+
+[searchHintClose]
+other = "esc 关闭"
+
+[searchEmptyTitle]
+other = "暂时没有关于"
+
+[searchEmptyHint]
+other = "换个更短的词，或检查拼写。"
+
+[searchBrowseAll]
+one = "浏览这 1 篇文章 →"
+other = "浏览全部 {{ .count }} 篇文章 →"
+
+[resultsCountOne]
+other = "{n} 篇文章"
+
+[resultsCountMany]
+other = "{n} 篇文章"
+
+[searchPageLead]
+other = "按标题、简介或标签搜索 {{ .count }} 篇文章。"
+
+[searchPageHint]
+other = "在站内任意位置按 {{ .key }} 打开搜索。"
+
+# --- Home -------------------------------------------------------------------
+
+[recentWriting]
+other = "最近写作"
+
+[archiveCount]
+one = "归档 · {{ .count }}"
+other = "归档 · {{ .count }}"
+
+[archiveCountArrow]
+one = "归档 · {{ .count }} →"
+other = "归档 · {{ .count }} →"
+
+[showMore]
+other = "显示更多"
+
+# --- Reading time -----------------------------------------------------------
+
+[minutes]
+one = "{{ .count }} 分钟"
+other = "{{ .count }} 分钟"
+
+[minutesRead]
+one = "{{ .count }} 分钟阅读"
+other = "{{ .count }} 分钟阅读"
+
+[summaryLabel]
+other = "概要"
+
+# --- Comments ---------------------------------------------------------------
+
+[comments]
+other = "评论"
+
+[commentsNoScript]
+other = "评论需要 JavaScript，并通过 giscus 托管在 GitHub Discussions。"
+
+# --- Post -------------------------------------------------------------------
+
+[onThisPage]
+other = "本页目录"
+
+[byAuthor]
+other = "作者：{{ .name }}"
+
+[updatedOn]
+other = "更新于 {{ .date }}"
+
+[tagged]
+other = "标签 · {{ .tags }}"
+
+[linkToSection]
+other = "链接到本节"
+
+[seriesLabel]
+other = "系列"
+
+[seriesPart]
+other = "第 {{ .n }} 篇，共 {{ .total }} 篇"
+
+[seriesOverview]
+other = "总览"
+
+[panelLabel]
+other = "文章导航"
+
+[chaptersTab]
+other = "章节"
+
+[contentsTab]
+other = "目录"
+
+[outlineOpen]
+other = "大纲"
+
+[outlineClose]
+other = "关闭"
+
+[relatedReading]
+other = "相关阅读"
+
+[older]
+other = "← 更早"
+
+[newer]
+other = "更新 →"
+
+[pagerNewer]
+other = "← 更新"
+
+[pagerOlder]
+other = "更早 →"
+
+# --- Lists and archive ------------------------------------------------------
+
+[postsCount]
+one = "{{ .count }} 篇文章"
+other = "{{ .count }} 篇文章"
+
+[archiveTitle]
+other = "归档"
+
+# --- Certifications ---------------------------------------------------------
+
+[credentialsCount]
+one = "{{ .count }} 项认证"
+other = "{{ .count }} 项认证"
+
+[certifications]
+other = "认证"
+
+[certificationsCount]
+one = "认证 · {{ .count }}"
+other = "认证 · {{ .count }}"
+
+[certIssuer]
+other = "颁发机构"
+
+[certEarned]
+other = "获得日期"
+
+[certExpires]
+other = "有效期至"
+
+[certCredentialId]
+other = "凭证编号"
+
+[certStatus]
+other = "状态"
+
+[certSkills]
+other = "技能"
+
+[certStatusActive]
+other = "有效"
+
+[certStatusExpired]
+other = "已过期"
+
+[verifyCredential]
+other = "验证凭证"
+
+[allCertifications]
+other = "全部认证"
+
+# --- Books and reading shares -----------------------------------------------
+
+[booksCount]
+one = "{{ .count }} 本书"
+other = "{{ .count }} 本书"
+
+[booksInProgress]
+one = "{{ .count }} 本在读"
+other = "{{ .count }} 本在读"
+
+[bookshelf]
+other = "阅读分享"
+
+[bookReading]
+other = "在读"
+
+[bookReadingNow]
+other = "正在阅读"
+
+[bookAuthor]
+other = "作者"
+
+[bookPublisher]
+other = "出版社"
+
+[bookPublished]
+other = "出版年份"
+
+[bookPages]
+other = "页数"
+
+[bookIsbn]
+other = "ISBN"
+
+[bookStatus]
+other = "阅读状态"
+
+[bookGenre]
+other = "类别"
+
+[bookViewOnGoodreads]
+other = "在 Goodreads 查看"
+
+[bookCoverAlt]
+other = "《{{ .title }}》封面"
+
+[bookRated]
+other = "评分 {{ .rating }} / 5"
+
+[bookStarted]
+other = "开始阅读"
+
+[bookFinished]
+other = "读完日期"
+
+[bookLinks]
+other = "相关链接"
+
+[bookStatusWant]
+other = "想读"
+
+[bookStatusReading]
+other = "在读"
+
+[bookStatusRead]
+other = "已读"
+
+[bookStatusAbandoned]
+other = "弃读"
+
+# --- Resume -----------------------------------------------------------------
+
+[resumeBasedIn]
+other = "所在地"
+
+[resumeAchievements]
+other = "主要成果"
+
+[resumeExperience]
+other = "工作经历"
+
+[resumeSkills]
+other = "技术技能"
+
+[resumeEducation]
+other = "教育背景"
+
+[resumeLanguages]
+other = "语言"
+
+[resumeCurrent]
+other = "至今"
+
+[downloadPdf]
+other = "下载 PDF"
+
+# --- About ------------------------------------------------------------------
+
+[aboutCerts]
+other = "认证"
+
+[aboutResume]
+other = "简历"
+
+[aboutElsewhere]
+other = "其他平台"
+
+# --- 404 --------------------------------------------------------------------
+
+[notFoundKicker]
+other = "404"
+
+[notFoundTitle]
+other = "这个页面走丢了"
+
+[notFoundText]
+other = "链接可能已失效，或页面已经移动。可以试试搜索，或从首页重新开始。"
+
+[backHome]
+other = "返回首页"
+
+# --- Projects ---------------------------------------------------------------
+
+[projects]
+other = "项目"
+
+[projectsCount]
+one = "{{ .count }} 个项目"
+other = "{{ .count }} 个项目"
+
+[projectStatus]
+other = "状态"
+
+[projectStack]
+other = "技术栈"
+
+[projectLinks]
+other = "相关链接"
+
+[projectView]
+other = "查看项目"
+
+[projectOpen]
+other = "打开项目"
+
+[projectStatusActive]
+other = "进行中"
+
+[projectStatusWip]
+other = "开发中"
+
+[projectStatusArchived]
+other = "已归档"
+
+# --- Photo gallery ----------------------------------------------------------
+
+[photos]
+other = "照片"
+
+[photoAlbum]
+other = "相册"
+
+[photoViewer]
+other = "照片查看器"
+
+[photoAlbumsCount]
+one = "{{ .count }} 个相册"
+other = "{{ .count }} 个相册"
+
+[photosCount]
+one = "{{ .count }} 张照片"
+other = "{{ .count }} 张照片"
+
+[albumOpen]
+other = "打开相册"
+
+[photoOpen]
+other = "查看照片"
+
+[photoClose]
+other = "关闭"
+
+[photoPrev]
+other = "上一张"
+
+[photoNext]
+other = "下一张"
+
+[photoCounter]
+other = "{current} / {total}"
+
+# --- Media embeds -----------------------------------------------------------
+
+[mediaPlay]
+other = "播放视频"
+
+[mediaPlayMusic]
+other = "播放音乐"
+
+[mediaLoadPlayer]
+other = "点击加载外部播放器"
+
+[mediaLoadContent]
+other = "加载内容"
+
+[mediaExternalNote]
+other = "将从外部平台加载。"
+
+[mediaEmbedded]
+other = "嵌入内容"
+
+# --- Shortcodes and code blocks ---------------------------------------------
+
+[calloutNote]
+other = "说明"
+
+[calloutTip]
+other = "提示"
+
+[calloutWarning]
+other = "注意"
+
+[codeLabel]
+other = "代码"
+
+[copy]
+other = "复制"
+
+[copied]
+other = "已复制"
+
+[copyCodeAria]
+other = "复制代码到剪贴板"

@@ -1,0 +1,32 @@
+{{- /* Photos for an album page.
+
+       Preferred source is the page bundle's front matter `photos` array, where
+       every entry can have its own per-language caption and alt text. If that
+       array is absent, every image resource in the bundle is used in Hugo's
+       resource order, which makes a quick album work with no front matter.
+
+       Returns a slice of dicts: {res, caption, alt}. */ -}}
+
+{{- $page := . -}}
+{{- $items := slice -}}
+{{- $photos := $page.Params.photos | default slice -}}
+
+{{- if $photos -}}
+  {{- range $photos -}}
+    {{- $src := .src -}}
+    {{- $res := $page.Resources.GetMatch $src -}}
+    {{- if and $res (eq $res.ResourceType "image") -}}
+      {{- $caption := .caption | default .title | default "" -}}
+      {{- $alt := .alt | default $caption | default $res.Title | default $res.Name -}}
+      {{- $items = $items | append (dict "res" $res "caption" $caption "alt" $alt) -}}
+    {{- else -}}
+      {{- warnf "maxos: gallery image %q not found (or not an image) in %s" $src $page.Path -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- range $page.Resources.ByType "image" -}}
+    {{- $items = $items | append (dict "res" . "caption" "" "alt" (.Title | default .Name)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $items -}}

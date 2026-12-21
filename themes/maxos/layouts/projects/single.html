@@ -1,0 +1,42 @@
+{{ define "wrapclass" }}wrap--post{{ end }}
+{{ define "main" }}
+{{- $m := .Params.projectMeta | default dict -}}
+{{- $links := $m.links | default slice -}}
+{{- $status := partial "project-status.html" ($m.status | default "") -}}
+
+<header class="post__header">
+  <div class="post__headline">
+    {{- with $status }}<span class="kicker kicker--accent">{{ . }}</span>{{ end }}
+    <h1 class="post__title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="post__subtitle">{{ . }}</p>{{ end }}
+  </div>
+  <div class="post__meta">
+    {{- if not .Date.IsZero }}<span>{{ .Date.Format (.Site.Params.DateFormat | default "January 2, 2006") }}</span>{{ end }}
+    {{- with $m.stack }}<span>{{ delimit . " · " }}</span>{{ end }}
+  </div>
+</header>
+
+<main id="main" class="project-single">
+  {{- with $m.coverImage }}
+    <figure class="project__cover">
+      {{ partial "image.html" (dict "src" . "alt" $.Title "class" "project__cover-img" "loading" "eager") }}
+    </figure>
+  {{- end }}
+
+  {{- with $links }}
+  <div class="btn-row project__links">
+    {{- range $i, $link := . }}
+      <a class="btn {{ if eq $i 0 }}btn--accent{{ else }}btn--ghost{{ end }} project__link"
+         href="{{ $link.url }}"
+         {{- if or (hasPrefix $link.url "http") (hasPrefix $link.url "//") }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        {{ $link.label | default (i18n "projectOpen") }} <span aria-hidden="true">→</span>
+      </a>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- with .Content }}
+    <article class="prose project__body">{{ . }}</article>
+  {{- end }}
+</main>
+{{ end }}

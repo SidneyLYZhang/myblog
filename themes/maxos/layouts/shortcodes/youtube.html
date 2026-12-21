@@ -1,0 +1,32 @@
+{{- /* {{< youtube id="dQw4w9WgXcQ" title="Watch this" >}}
+       {{< youtube "https://www.youtube.com/watch?v=dQw4w9WgXcQ" >}}
+
+       Click-to-load by default. Set direct="true" (or params.mediaDirect) to
+       load the player immediately. Uses youtube-nocookie.com. */ -}}
+
+{{- $raw := .Get "id" | default (.Get "url") | default (.Get 0) -}}
+{{- if not $raw -}}{{ errorf "maxos: youtube shortcode needs an id or URL" }}{{ end -}}
+{{- $id := trim (string $raw) " " -}}
+{{- if or (hasPrefix $id "http://") (hasPrefix $id "https://") -}}
+  {{- $match := "" -}}
+  {{- with findRE `(?:v=|youtu\.be/|embed/|shorts/)[A-Za-z0-9_-]{6,}` $id 1 }}{{ $match = index . 0 }}{{ end -}}
+  {{- if $match }}{{ $id = replaceRE `^(?:v=|youtu\.be/|embed/|shorts/)` "" $match }}{{ end -}}
+{{- end -}}
+{{- if not (findRE `^[A-Za-z0-9_-]{6,}$` $id) -}}
+  {{- errorf "maxos: youtube shortcode could not find a video id in %q" $raw -}}
+{{- end -}}
+
+{{- $url := printf "https://www.youtube-nocookie.com/embed/%s?rel=0" $id -}}
+{{- with .Get "start" }}{{ $url = printf "%s&start=%d" $url (int .) }}{{ end -}}
+{{- $direct := .Site.Params.mediaDirect | default false -}}
+{{- with .Get "direct" }}{{ $direct = eq (lower (string .)) "true" }}{{ end -}}
+
+{{ partial "embed.html" (dict
+  "url" $url
+  "title" (.Get "title" | default "")
+  "kind" "video"
+  "ratio" (.Get "ratio" | default "16 / 9")
+  "poster" (.Get "poster" | default "")
+  "direct" $direct
+  "allow" "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+) }}

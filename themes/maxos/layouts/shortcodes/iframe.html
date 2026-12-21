@@ -1,0 +1,27 @@
+{{- /* {{< iframe src="https://..." title="..." ratio="16 / 9" >}}
+
+       Generic click-to-load fallback for platforms without a named shortcode.
+       Only https:// URLs (or protocol-relative URLs) are accepted. `height`
+       wins over `ratio` when both are supplied. */ -}}
+
+{{- $src := .Get "src" | default (.Get 0) -}}
+{{- if not $src -}}{{ errorf "maxos: iframe shortcode needs a src URL" }}{{ end -}}
+{{- $url := trim (string $src) " " -}}
+{{- if hasPrefix $url "//" }}{{ $url = printf "https:%s" $url }}{{ end -}}
+{{- if not (hasPrefix $url "https://") -}}{{ errorf "maxos: iframe shortcode only accepts https:// URLs, got %q" $src }}{{ end -}}
+
+{{- $direct := .Site.Params.mediaDirect | default false -}}
+{{- with .Get "direct" }}{{ $direct = eq (lower (string .)) "true" }}{{ end -}}
+{{- $height := .Get "height" | default "" -}}
+
+{{ partial "embed.html" (dict
+  "url" $url
+  "title" (.Get "title" | default "")
+  "kind" (.Get "kind" | default "custom")
+  "ratio" (.Get "ratio" | default (cond (eq $height "") "16 / 9" ""))
+  "height" $height
+  "poster" (.Get "poster" | default "")
+  "label" (.Get "label" | default (i18n "mediaLoadContent"))
+  "direct" $direct
+  "allow" (.Get "allow" | default "")
+) }}

@@ -1,0 +1,44 @@
+{{ define "wrapclass" }}wrap--certs{{ end }}
+{{ define "main" }}
+{{- $albums := .Pages -}}
+
+<header class="certs__header">
+  <span class="kicker kicker--accent">{{ i18n "photoAlbumsCount" (dict "count" (len $albums)) }}</span>
+  <h1 class="page-title">{{ .Title | default (i18n "photos") }}</h1>
+  {{- with .Content }}<div class="page-header__lead">{{ . }}</div>{{ end }}
+</header>
+
+<main id="main">
+  {{- if $albums }}
+  <div class="albums">
+    {{- range $i, $album := $albums }}
+      {{- $cover := partial "gallery-cover.html" $album -}}
+      {{- $items := partial "gallery-photo-list.html" $album -}}
+      <a class="album-card" href="{{ $album.RelPermalink }}">
+        <span class="album-card__frame">
+          {{- if $cover -}}
+            {{- $img := $cover -}}
+            {{- $ext := lower (path.Ext $cover.Name) -}}
+            {{- if not (in (slice ".gif" ".svg") $ext) -}}
+              {{- $p := try ($cover.Process "fill 900x675 webp q82") -}}
+              {{- with $p.Value }}{{ $img = . }}{{ end -}}
+            {{- end -}}
+            <img class="album-card__cover" src="{{ $img.RelPermalink }}" alt="{{ $album.Title }}"
+              width="{{ $img.Width }}" height="{{ $img.Height }}"
+              {{- if ge $i 6 }} loading="lazy"{{ end }} decoding="async">
+          {{- else -}}
+            <span class="album-card__placeholder" aria-hidden="true">▧</span>
+          {{- end -}}
+        </span>
+        <span class="album-card__title">{{ $album.Title }}</span>
+        {{- with $album.Description }}<span class="album-card__desc">{{ . }}</span>{{ end }}
+        <span class="album-card__meta">
+          <span>{{ i18n "photosCount" (dict "count" (len $items)) }}</span>
+          {{- if not $album.Date.IsZero }}<span>{{ $album.Date.Format ($.Site.Params.dateFormatMonth | default "Jan 2006") }}</span>{{ end -}}
+        </span>
+      </a>
+    {{- end }}
+  </div>
+  {{- end }}
+</main>
+{{ end }}

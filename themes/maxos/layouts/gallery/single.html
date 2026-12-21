@@ -1,0 +1,61 @@
+{{ define "wrapclass" }}wrap--certs{{ end }}
+{{ define "main" }}
+{{- $items := partial "gallery-photo-list.html" . -}}
+
+<header class="certs__header">
+  <span class="kicker kicker--accent">{{ i18n "photosCount" (dict "count" (len $items)) }}</span>
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Content }}<div class="page-header__lead">{{ . }}</div>{{ end }}
+</header>
+
+<main id="main">
+  {{- if $items }}
+  <div class="gallery">
+    {{- range $i, $item := $items }}
+      {{- $res := $item.res -}}
+      {{- $thumb := $res -}}
+      {{- $full := $res -}}
+      {{- $ext := lower (path.Ext $res.Name) -}}
+      {{- if not (in (slice ".gif" ".svg") $ext) -}}
+        {{- $p := try ($res.Process "resize 900x webp q82") -}}
+        {{- with $p.Value }}{{ $thumb = . }}{{ end -}}
+        {{- if gt $res.Width 1600 -}}
+          {{- $p2 := try ($res.Process "resize 1600x webp q88") -}}
+          {{- with $p2.Value }}{{ $full = . }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+      <figure class="gallery__item">
+        <a class="gallery__frame" href="{{ $full.RelPermalink }}"
+           target="_blank" rel="noopener"
+           data-maxos-lightbox
+           data-full="{{ $full.RelPermalink }}"
+           data-caption="{{ $item.caption }}"
+           data-alt="{{ $item.alt }}">
+          <img class="gallery__img" src="{{ $thumb.RelPermalink }}" alt="{{ $item.alt }}"
+            width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
+            {{- if ge $i 6 }} loading="lazy"{{ end }} decoding="async">
+        </a>
+        {{- with $item.caption }}<figcaption class="gallery__caption">{{ . }}</figcaption>{{ end }}
+      </figure>
+    {{- end }}
+  </div>
+
+  <dialog class="lightbox" id="maxos-lightbox" aria-label="{{ i18n "photoViewer" }}"
+          data-counter="{{ i18n "photoCounter" }}">
+    <div class="lightbox__frame">
+      <button class="lightbox__close" type="button" data-maxos-lightbox-close
+              aria-label="{{ i18n "photoClose" }}">&times;</button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-maxos-lightbox-prev
+              aria-label="{{ i18n "photoPrev" }}">&larr;</button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" data-maxos-lightbox-img alt="">
+        <figcaption class="lightbox__caption" data-maxos-lightbox-caption hidden></figcaption>
+        <span class="lightbox__count" data-maxos-lightbox-count aria-live="polite"></span>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-maxos-lightbox-next
+              aria-label="{{ i18n "photoNext" }}">&rarr;</button>
+    </div>
+  </dialog>
+  {{- end }}
+</main>
+{{ end }}

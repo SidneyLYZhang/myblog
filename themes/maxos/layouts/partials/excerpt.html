@@ -1,0 +1,10 @@
+{{- /* One-line excerpt for cards and search rows.
+       The precedence is description (the author's subtitle), then the explicit
+       summary (human- or AI-written), then Hugo's generated summary. All are
+       capped: the design wants one or two lines, and descriptions often run
+       longer. */ -}}
+{{- $text := "" -}}
+{{- with .Description }}{{ $text = . }}{{ end -}}
+{{- if not $text }}{{ with .RawSummary }}{{ $text = . }}{{ end }}{{ end -}}
+{{- if not $text }}{{ $text = .Summary }}{{ end -}}
+{{- $text | plainify | chomp | truncate 110 -}}

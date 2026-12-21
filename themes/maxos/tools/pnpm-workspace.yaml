@@ -1,0 +1,2 @@
+# Keep installs working on filesystems that cannot create pnpm's default symlinks.
+nodeLinker: hoisted

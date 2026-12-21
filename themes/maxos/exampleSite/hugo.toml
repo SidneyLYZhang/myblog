@@ -1,0 +1,244 @@
+# maxos — example site.
+#
+# 这是完整、自包含的示例站。无需指向仓库外的任何地址即可构建：
+#
+#   cd exampleSite && hugo server --themesDir ../..
+#
+# 站点采用中文默认、英文在 /en/ 的双语结构。内容文件成对使用
+# `.zh.md` / `.en.md`；中文标题、英文 URL slug。语言级参数放在
+# `[languages.<lang>.params]`，会覆盖顶层 `[params]`。
+
+baseURL = "https://sidneylzhang.github.io/maxos/"
+title = "maxos"
+theme = "maxos"
+
+defaultContentLanguage = "zh"
+defaultContentLanguageInSubdir = false
+
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+  pagerSize = 20
+
+[taxonomies]
+  category = "categories"
+  series = "series"
+  tag = "tags"
+
+# JSON 是站内搜索索引，首页需要生成它。
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# 相关阅读。使用标签、分类、系列和日期作为相似度信号。
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 60
+  [[related.indices]]
+    name = "series"
+    weight = 40
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.goldmark.renderer]
+    unsafe = true
+  # KaTeX 依赖 Goldmark 的 passthrough 扩展保住 TeX 原文。主题根目录也有同样
+  # 的配置，但站点定义了自己的 [markup] 表时要在这里再写一遍。
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['\[', '\]'], ['$$', '$$']]
+      inline = [['\(', '\)'], ['$', '$']]
+  [markup.highlight]
+    noClasses = false
+
+# ---------------------------------------------------------------------------
+# 公共参数
+# ---------------------------------------------------------------------------
+[params]
+  # --- 配色 ----------------------------------------------------------------
+  accent = "#e8b04b"      # 深色模式强调色：芥末黄
+  accentLight = ""        # 留空 = 自动推导一个在浅色背景上达到 4.5:1 的变体
+  ground = "brown"        # brown | green
+  defaultTheme = "auto"   # dark | light | auto
+
+  # --- 身份 ----------------------------------------------------------------
+  brand = "maxos"
+  ogImage = "images/example-figure.png"
+  # 传播到社交平台的默认描述；各语言在 languages.<lang>.params 中覆盖。
+  description = "A minimalist, self-hosted Hugo theme for personal sites."
+
+  # --- 文章 ----------------------------------------------------------------
+  readingProgress = true
+  # 阅读时间默认按中文 300 字/分钟、英文 220 词/分钟计算，可在文章里用
+  # readingMinutes 覆盖。代码块不计入。
+  readingCjkPerMinute = 300
+  readingWordsPerMinute = 220
+
+  # --- 首页 ----------------------------------------------------------------
+  postsOnHome = 6
+  homeHeader = "masthead"
+  homeStyle = "grid"
+  homeGroupByYear = false
+  mainSections = ["posts"]
+
+  # --- 内容区 --------------------------------------------------------------
+  certsSection = "certs"
+  resumePath = "/resume"
+  aboutElsewhereRow = false
+
+  # --- 媒体 ----------------------------------------------------------------
+  # 默认点击后才加载外部播放器（隐私与性能优先）。设为 true 会直接加载
+  # 所有嵌入；单个短代码也可以用 direct="true" 覆盖。
+  mediaDirect = false
+
+  # --- 代码块 --------------------------------------------------------------
+  # 评论默认关闭：示例站的卖点之一是普通页面不产生第三方请求。
+  # [params.giscus]
+  #   repo = "you/your-repo"
+  #   repoId = "R_..."
+  #   category = "Announcements"
+  #   categoryId = "DIC_..."
+
+  [params.author]
+    name = "maxos"
+
+# 主题会自动追加 RSS 链接，不要在这里重复列出 "rss"。
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/SidneyLYZhang/maxos"
+
+# ---------------------------------------------------------------------------
+# 中文（默认语言，根路径）
+# ---------------------------------------------------------------------------
+[languages]
+  [languages.zh]
+    label = "简体中文"
+    locale = "zh-CN"
+    weight = 1
+    title = "maxos"
+
+    [languages.zh.params]
+      description = "一个极简、深色优先、自托管的 Hugo 个人站点主题，支持中英文、LaTeX、AI 摘要、媒体嵌入与照片画廊。"
+      tagline = "让文字回到中心。"
+      copyright = "© 2026 · MIT 授权"
+      masthead = '极简<span class="accent">，</span><br>深色优先<br>的写作主题。'
+      DateFormat = "2006年1月2日"
+      dateFormatShort = "2006-01-02"
+      dateFormatMonth = "2006年1月"
+      dateFormatDay = "1月2日"
+      certsKicker = "示例数据"
+      certHighlights = ["专业级", "助理级", "基础级"]
+      resumeLabel = "查看简历"
+
+    [[languages.zh.menus.main]]
+      identifier = "posts"
+      name = "写作"
+      pageRef = "/posts"
+      weight = 10
+    [[languages.zh.menus.main]]
+      identifier = "projects"
+      name = "项目"
+      pageRef = "/projects"
+      weight = 20
+    [[languages.zh.menus.main]]
+      identifier = "books"
+      name = "阅读分享"
+      pageRef = "/books"
+      weight = 30
+    [[languages.zh.menus.main]]
+      identifier = "gallery"
+      name = "照片"
+      pageRef = "/gallery"
+      weight = 40
+    [[languages.zh.menus.main]]
+      identifier = "certs"
+      name = "证书"
+      pageRef = "/certs"
+      weight = 50
+    [[languages.zh.menus.main]]
+      identifier = "resume"
+      name = "简历"
+      pageRef = "/resume"
+      weight = 60
+    [[languages.zh.menus.main]]
+      identifier = "about"
+      name = "关于"
+      pageRef = "/about"
+      weight = 70
+
+  # -------------------------------------------------------------------------
+  # English（/en/）
+  # -------------------------------------------------------------------------
+  [languages.en]
+    label = "English"
+    locale = "en-GB"
+    weight = 2
+    title = "maxos"
+
+    [languages.en.params]
+      description = "A minimalist, dark-first, self-hosted Hugo theme for personal sites, with Chinese and English, LaTeX, AI summaries, media embeds and a photo gallery."
+      tagline = "Words first."
+      copyright = "© 2026 · MIT licensed"
+      masthead = 'Minimal<span class="accent">,</span><br>dark<br>by default.'
+      DateFormat = "2 January 2006"
+      dateFormatShort = "Jan 2, 2006"
+      dateFormatMonth = "Jan 2006"
+      dateFormatDay = "Jan 2"
+      certsKicker = "example data"
+      certHighlights = ["Professional", "Associate", "Foundations"]
+      resumeLabel = "View resume"
+
+    [[languages.en.menus.main]]
+      identifier = "posts"
+      name = "Writing"
+      pageRef = "/posts"
+      weight = 10
+    [[languages.en.menus.main]]
+      identifier = "projects"
+      name = "Projects"
+      pageRef = "/projects"
+      weight = 20
+    [[languages.en.menus.main]]
+      identifier = "books"
+      name = "Reading"
+      pageRef = "/books"
+      weight = 30
+    [[languages.en.menus.main]]
+      identifier = "gallery"
+      name = "Photos"
+      pageRef = "/gallery"
+      weight = 40
+    [[languages.en.menus.main]]
+      identifier = "certs"
+      name = "Certs"
+      pageRef = "/certs"
+      weight = 50
+    [[languages.en.menus.main]]
+      identifier = "resume"
+      name = "Resume"
+      pageRef = "/resume"
+      weight = 60
+    [[languages.en.menus.main]]
+      identifier = "about"
+      name = "About"
+      pageRef = "/about"
+      weight = 70
+
+[security.funcs]
+  getenv = ["^HUGO_", "^CI$"]
