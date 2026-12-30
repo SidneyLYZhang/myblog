@@ -1,7 +1,8 @@
 # maxos site configuration for 无始斋·空 / Nought.
 #
-# The theme is vendored at themes/maxos (v0.2.2). Keep this file in step with
-# the site-facing keys documented in themes/maxos/docs/guides/zh/features.md.
+# The theme is a git submodule at themes/maxos (v0.2.2). After cloning, run
+# `git submodule update --init --recursive`. Keep this file in step with the
+# site-facing keys documented in themes/maxos/docs/guides/zh/features.md.
 # Chinese is served at the root and English under /en/.
 
 baseURL = "https://lyzhang.me/"

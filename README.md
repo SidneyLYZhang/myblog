@@ -6,11 +6,14 @@
 
 ## 主题与要求
 
-- 主题：[maxos](https://github.com/SidneyLYZhang/maxos)，固定为 **v0.2.2**（提交 `287427d`），副本位于 `themes/maxos/`。
+- 主题：[maxos](https://github.com/SidneyLYZhang/maxos)，以 Git submodule 固定在 **v0.2.2**（提交 `287427d`），位于 `themes/maxos/`。
 - Hugo **0.169.0 或更新版本**；本地与 Netlify 使用 **0.172.4**。
 - 主题本身没有 Node 构建步骤。站点通过 Netlify 构建并发布到 `public/`。
 
 ```sh
+# 首次克隆仓库后，初始化并获取主题
+git submodule update --init --recursive
+
 # 本地预览
 hugo server
 
@@ -46,7 +49,7 @@ data/
 ├── zh/resume.yaml
 └── en/resume.yaml
 
-themes/maxos/                           # maxos v0.2.2 主题副本
+themes/maxos/                           # maxos v0.2.2（Git submodule）
 ```
 
 maxos 还提供 books、certs、gallery 三类内容；当前还没有对应的真实书籍、证书或相册，因此没有创建空栏目和菜单项。以后有内容时按 maxos 的字段约定直接新增即可。
@@ -78,6 +81,10 @@ maxos 的约定与旧主题不同，新增或修改内容时请注意：
 - `Programming_Environment_Setup` 这个没有正文的占位页面已移除。
 
 ## 更新记录
+
+### 2026-12-30
+
+将 maxos 主题从仓库内副本改为 Git submodule，固定在 v0.2.2（提交 `287427d`）。
 
 ### 2025-09-17
 

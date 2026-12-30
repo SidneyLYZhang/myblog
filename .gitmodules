@@ -1,0 +1,3 @@
+[submodule "themes/maxos"]
+	path = themes/maxos
+	url = https://github.com/SidneyLYZhang/maxos.git

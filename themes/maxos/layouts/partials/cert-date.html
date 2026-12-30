@@ -1,6 +1,0 @@
-{{- $d := .Params.certMeta.earnedDate -}}
-{{- if $d -}}
-  {{- (time $d).Format (.Site.Params.dateFormatMonth | default "Jan 2006") -}}
-{{- else -}}
-  {{- .Date.Format (.Site.Params.dateFormatMonth | default "Jan 2006") -}}
-{{- end -}}
